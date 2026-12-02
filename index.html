@@ -1,26 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Random qoutes</title>
-
-
-    <!-- css sheets -->
-     <link rel="stylesheet" href="./css/bootstrap.min.css">
-     <link rel="stylesheet" href="./css/main.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A quiet corner for a little inspiration. Sign in to explore a random quote.">
+  <title>Night Notes — Random Quote Generator</title>
+  <link rel="stylesheet" href="./css/main.css">
+  <script src="./js/index.js" defer></script>
 </head>
 <body>
-    
-    <div class="container d-flex flex-column align-items-center justify-content-center h-100 w-100">
-        <div class="qoute-card text-center" id = "qoute">
-            <h1>Press the blue button for some awesome qoutes</h1>
+  <a class="skip-link" href="#main-content">Skip to the main content</a>
+
+  <main class="page-shell" id="main-content">
+    <section class="auth-card" id="authScreen" data-mode="signin" aria-labelledby="storyTitle">
+      <aside class="auth-story">
+        <p class="brand"><span class="brand-mark" aria-hidden="true">✦</span> Night Notes</p>
+        <div class="story-copy">
+          <p class="eyebrow">A little pause in your day</p>
+          <h1 id="storyTitle">A good thought can change your night.</h1>
+          <p id="storyText">Sign in to find a quote for the moment you are in.</p>
         </div>
-        <button class="btn btn-primary p-3 fs-3 mt-5" onclick="getRandomQoute()">Generate Qoutes</button>
-    </div>
+        <p class="story-footer"><span aria-hidden="true">“</span> One thought at a time.</p>
+        <span class="story-orbit story-orbit--one" aria-hidden="true"></span>
+        <span class="story-orbit story-orbit--two" aria-hidden="true"></span>
+      </aside>
 
+      <div class="auth-forms">
+        <form class="auth-form auth-form--signin" id="signInForm" aria-labelledby="signInTitle">
+          <p class="form-kicker">Welcome back</p>
+          <h2 id="signInTitle">Sign in</h2>
+          <p class="form-intro">Your next quote is waiting.</p>
 
-    <!-- js files -->
-     <script src="./js/index.js"></script>
+          <div class="field">
+            <label for="signInEmail">Email address</label>
+            <input id="signInEmail" name="email" type="email" autocomplete="username"
+                   spellcheck="false" autocapitalize="none" enterkeyhint="next"
+                   aria-describedby="signInEmailHint" required>
+            <p class="field-hint" id="signInEmailHint">Enter an email address like student@example.com.</p>
+          </div>
+
+          <div class="field">
+            <label for="signInPassword">Password</label>
+            <div class="password-control">
+              <input id="signInPassword" name="password" type="password" autocomplete="current-password"
+                     minlength="8" aria-describedby="signInPasswordHint" enterkeyhint="done" required>
+              <button class="password-toggle" type="button" data-password-toggle
+                      aria-controls="signInPassword" aria-pressed="false">Show</button>
+            </div>
+            <p class="field-hint" id="signInPasswordHint">Enter at least 8 characters.</p>
+          </div>
+
+          <button class="primary-button" type="submit">Sign in</button>
+          <p class="mode-prompt">New here?
+            <button class="text-button" type="button" data-mode-toggle="signup">Create an account</button>
+          </p>
+          <p class="demo-note">Practice demo only. Use sample details; there is no account service.</p>
+        </form>
+
+        <form class="auth-form auth-form--signup" id="signUpForm" aria-labelledby="signUpTitle"
+              aria-hidden="true" inert>
+          <p class="form-kicker">Start fresh</p>
+          <h2 id="signUpTitle">Create an account</h2>
+          <p class="form-intro">Just a few details to get started.</p>
+
+          <div class="field">
+            <label for="signUpName">Your name</label>
+            <input id="signUpName" name="name" type="text" autocomplete="name" maxlength="100"
+                   pattern="[\p{L}\p{M} .'-]+"
+                   title="Use letters and spaces. Periods, apostrophes, and hyphens are also allowed."
+                   aria-describedby="signUpNameHint" enterkeyhint="next" required>
+            <p class="field-hint" id="signUpNameHint">Use letters and spaces; a period, apostrophe, or hyphen is okay.</p>
+          </div>
+
+          <div class="field">
+            <label for="signUpEmail">Email address</label>
+            <input id="signUpEmail" name="email" type="email" autocomplete="username"
+                   spellcheck="false" autocapitalize="none" enterkeyhint="next"
+                   aria-describedby="signUpEmailHint" required>
+            <p class="field-hint" id="signUpEmailHint">Enter an email address like student@example.com.</p>
+          </div>
+
+          <div class="field">
+            <label for="signUpPassword">Create a password</label>
+            <div class="password-control">
+              <input id="signUpPassword" name="password" type="password" autocomplete="new-password"
+                     minlength="8" aria-describedby="passwordHint" enterkeyhint="done" required>
+              <button class="password-toggle" type="button" data-password-toggle
+                      aria-controls="signUpPassword" aria-pressed="false">Show</button>
+            </div>
+            <p class="field-hint" id="passwordHint">Use at least 8 characters for this demo.</p>
+          </div>
+
+          <button class="primary-button" type="submit">Create account</button>
+          <p class="mode-prompt">Already joined?
+            <button class="text-button" type="button" data-mode-toggle="signin">Sign in</button>
+          </p>
+          <p class="demo-note">Practice demo only. Use sample details; this page does not create an account.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="quote-screen" id="quoteScreen" aria-labelledby="welcomeHeading" hidden>
+      <header class="app-header">
+        <p class="brand app-brand">
+          <span class="brand-mark" aria-hidden="true">✦</span> Night Notes
+        </p>
+        <button class="sign-out-button" id="signOutButton" type="button">Sign out</button>
+      </header>
+
+      <section class="quote-content" aria-labelledby="welcomeHeading">
+        <p class="eyebrow">A small pause for you</p>
+        <h1 id="welcomeHeading" tabindex="-1">Welcome!</h1>
+        <p class="quote-lead">Take a breath. Here's a thought to keep.</p>
+
+        <figure class="quote-card">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote>
+            <p id="quoteText">Choose a quote when you're ready.</p>
+          </blockquote>
+          <figcaption id="quoteAuthor"></figcaption>
+        </figure>
+
+        <button class="primary-button generate-button" id="newQuoteButton" type="button">
+          Give me another quote
+        </button>
+        <p class="quote-status" id="quoteStatus" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+  </main>
 </body>
 </html>
+
